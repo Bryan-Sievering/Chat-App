@@ -1,0 +1,13 @@
+.msg-me { 
+    text-align: right; 
+    color: blue; }
+
+.msg-them { 
+    text-align: left; 
+    color: green; }
+
+.message-history { 
+    height: 300px; 
+    overflow-y: auto; 
+    border: 1px solid #ccc; 
+    padding: 10px; }

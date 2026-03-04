@@ -1,0 +1,8 @@
+<div class="sidebar">
+      <h3>Contacts</h3>
+      <div *ngFor="let user of users" 
+           (click)="onSelect(user)" 
+           class="user-item">
+        {{ user.name }}
+      </div>
+    </div>

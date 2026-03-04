@@ -1,0 +1,11 @@
+<div class="chat-container" *ngIf="chatService.selectedUser$ | async as user; else noUser">
+    <h2>Conversation with {{ user.name }}</h2>
+    <div class="message-history">
+        <div *ngFor="let msg of chatService.messages$ | async" 
+            [ngClass]="{'msg-me': msg.senderId === 0, 'msg-them': msg.senderId !== 0}">
+            <p>{{ msg.text }}</p>
+        </div>
+    </div>
+    <input #msgInput (keyup.enter)="send(msgInput.value); msgInput.value=''" placeholder="Type a message...">
+</div>
+<ng-template #noUser><div class="placeholder">Select a contact to start messaging</div></ng-template>
